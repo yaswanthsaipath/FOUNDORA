@@ -362,11 +362,7 @@ def report_success(report_id):
 # START APPLICATION
 # =====================================
 
+init_db()
+
 if __name__ == "__main__":
-
-    init_db()
-
-    app.run(
-        debug=True,
-        use_reloader=False
-    )
+    app.run(debug=True, use_reloader=False)
