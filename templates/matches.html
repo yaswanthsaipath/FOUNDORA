@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOUNDORA | Possible Matches</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            FOUND<span>ORA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Browse Items</a>
+            <a href="/report/lost">Report Lost</a>
+            <a href="/report/found">Report Found</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Matching Section -->
+    <main class="dashboard">
+
+        <h1>Possible Matching Items</h1>
+
+        <p>
+            We compared your report with other open reports
+            in the same category.
+        </p>
+
+
+        <!-- Original Report -->
+        <section class="item-card">
+
+            <h2>Your Report</h2>
+
+            <span class="item-status {{ target['item_type'] }}">
+                {{ target['item_type']|upper }}
+            </span>
+
+            <h3>{{ target['item_name'] }}</h3>
+
+            <p>
+                <strong>Category:</strong>
+                {{ target['category'] }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ target['description'] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ target['location'] }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ target['item_date'] }}
+            </p>
+
+        </section>
+
+
+        <!-- Matching Results -->
+        <h2 class="results-title">
+            Suggested Matches ({{ matches|length }})
+        </h2>
+
+
+        <div class="dashboard-grid">
+
+            {% for match in matches %}
+
+            <article class="item-card">
+
+                <span class="item-status {{ match['item']['item_type'] }}">
+                    {{ match['item']['item_type']|upper }}
+                </span>
+
+                <h2>{{ match['item']['item_name'] }}</h2>
+
+                <p>
+                    <strong>Similarity:</strong>
+                    {{ match['similarity'] }}%
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ match['item']['category'] }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ match['item']['description'] }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ match['item']['location'] }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ match['item']['item_date'] }}
+                </p>
+
+                <p class="match-note">
+                    This report has similar item-name wording.
+                    Please verify the item details before arranging a return.
+                </p>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-message">
+
+                <h2>No Possible Matches Found</h2>
+
+                <p>
+                    We couldn't find a sufficiently similar
+                    report right now.
+                </p>
+
+                <p>
+                    Check the dashboard again later for new reports.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Back Button -->
+        <div class="buttons">
+
+            <a href="/dashboard" class="btn primary">
+                Back to Dashboard
+            </a>
+
+            <a href="/" class="btn secondary">
+                Home
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 FOUNDORA |
+            Reuniting People With Their Belongings
+        </p>
+
+    </footer>
+
+</body>
+</html>

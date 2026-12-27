@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOUNDORA | Lost & Found Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            FOUND<span>ORA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Browse Items</a>
+            <a href="/report/lost">Report Lost</a>
+            <a href="/report/found">Report Found</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    CAMPUS LOST & FOUND PLATFORM
+                </span>
+
+                <h1>
+                    Lost Something?
+                    <span>Let's Find It Together.</span>
+                </h1>
+
+                <p>
+                    FOUNDORA helps students report lost belongings,
+                    discover found items and reconnect people
+                    with the things that matter.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="/report/lost" class="btn primary">
+                        Report Lost Item
+                    </a>
+
+                    <a href="/report/found" class="btn secondary">
+                        Report Found Item
+                    </a>
+
+                </div>
+
+                <a href="/dashboard" class="browse-link">
+                    Explore all reported items →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="how">
+
+            <h2>How FOUNDORA Works</h2>
+
+            <p class="section-description">
+                Three simple steps to reconnect with your belongings.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>01. Report</h3>
+                    <p>
+                        Submit details about the item you lost
+                        or found on campus.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>02. Discover</h3>
+                    <p>
+                        Browse reports and explore possible
+                        matches using our matching system.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>03. Reconnect</h3>
+                    <p>
+                        Coordinate with the relevant person
+                        to help return the belonging.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call To Action -->
+        <section class="reports">
+
+            <h2>Be Part of the Solution</h2>
+
+            <p>
+                Every report can help someone find what they lost.
+            </p>
+
+            <a href="/dashboard" class="btn primary">
+                Browse All Items
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 FOUNDORA |
+            Reuniting People With Their Belongings
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

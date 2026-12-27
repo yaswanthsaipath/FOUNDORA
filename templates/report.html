@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOUNDORA | Report Item</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            FOUND<span>ORA</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Browse Items</a>
+            <a href="/report/lost">Report Lost</a>
+            <a href="/report/found">Report Found</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Report Form -->
+    <main class="form-page">
+
+        <div class="form-card">
+
+            {% if submitted %}
+
+                <div class="success-message">
+
+                    <h1>✓ Report Submitted!</h1>
+
+                    <p>
+                        Your item report has been successfully
+                        saved in FOUNDORA.
+                    </p>
+
+                </div>
+
+                <h3>Submitted Details</h3>
+
+                <div class="submitted-details">
+
+                    <p>
+                        <strong>Report Type:</strong>
+                        {{ report['item_type']|upper }}
+                    </p>
+
+                    <p>
+                        <strong>Item:</strong>
+                        {{ report['item_name'] }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ report['category'] }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ report['description'] }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ report['location'] }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ report['item_date'] }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ report['status'] }}
+                    </p>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a href="/dashboard" class="btn primary">
+                        Browse Items
+                    </a>
+
+                    <a href="/" class="btn secondary">
+                        Back to Home
+                    </a>
+
+                </div>
+
+
+            {% else %}
+
+                <h1>
+                    {% if item_type == "lost" %}
+                        Report a Lost Item
+                    {% else %}
+                        Report a Found Item
+                    {% endif %}
+                </h1>
+
+                <p>
+                    Provide accurate details to help reconnect
+                    belongings with their owners.
+                </p>
+
+
+                <form method="POST"
+                      action="{{ url_for('report', item_type=item_type) }}">
+
+                    <label for="item_name">Item Name</label>
+
+                    <input
+                        type="text"
+                        id="item_name"
+                        name="item_name"
+                        placeholder="Example: Black wallet"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label for="category">Category</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="ID Cards">ID Cards</option>
+                        <option value="Books & Stationery">Books & Stationery</option>
+                        <option value="Water Bottles">Water Bottles</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the item..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+
+                    <label for="location">Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Example: College Library"
+                        maxlength="150"
+                        required
+                    >
+
+
+                    <label for="date">Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+
+
+                    <button type="submit" class="submit-btn">
+                        Submit Report
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 FOUNDORA |
+            Reuniting People With Their Belongings
+        </p>
+
+    </footer>
+
+</body>
+</html>
