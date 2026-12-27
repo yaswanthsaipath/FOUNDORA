@@ -80,3 +80,8 @@ Working prototype.
 **Yaswanth Saipathi**
 
 GitHub: https://github.com/yaswanthsaipath
+
+## Screenshots
+
+### Homepage
+![FOUNDORA Homepage](screenshots/homepage.png)
