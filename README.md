@@ -84,4 +84,11 @@ GitHub: https://github.com/yaswanthsaipath
 ## Screenshots
 
 ### Homepage
-![FOUNDORA Homepage](screenshots/homepage.png)
+![FOUNDORA Homepage](screenshots/homepage.png)### Dashboard
+![FOUNDORA Dashboard](screenshots/dashboard.png)
+
+### Report Form
+![FOUNDORA Report Form](screenshots/report-form.png)
+
+### Possible Matches
+![FOUNDORA Matches](screenshots/matches.png)
