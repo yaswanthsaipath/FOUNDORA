@@ -84,11 +84,18 @@ GitHub: https://github.com/yaswanthsaipath
 ## Screenshots
 
 ### Homepage
-![FOUNDORA Homepage](screenshots/homepage.png)### Dashboard
-![FOUNDORA Dashboard](screenshots/dashboard.png)
+![FOUNDORA Homepage](screenshots/homepage.png)
 
-### Report Form
-![FOUNDORA Report Form](screenshots/report-form.png)
+## Screenshots
 
-### Possible Matches
-![FOUNDORA Matches](screenshots/matches.png)
+### 1. Homepage
+![FOUNDORA Homepage](screenshots/homepage.png)
+
+### 2. Browse Items
+![FOUNDORA Browse Items](screenshots/browse_item.png)
+
+### 3. Report Lost Item
+![Report Lost Item](screenshots/report_lost_item.png)
+
+### 4. Report Found Item
+![Report Found Item](screenshots/report_found_item.png)
